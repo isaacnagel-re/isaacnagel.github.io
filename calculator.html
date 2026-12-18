@@ -516,7 +516,7 @@
     </div>
     <div class="header-right">
       <div class="kw-line">KW Premier Realty <span>· Lake Minnetonka</span></div>
-      <nav class="header-nav" aria-label="Main"><a href="/calculator" class="active" aria-current="page">Mortgage Calculator</a><a href="/buyer">Buyer Intake</a><a href="/sell">Sell Your Home</a><a href="/local-professionals">Local Pros</a><a href="/about">About</a></nav>
+      <nav class="header-nav" aria-label="Main"><a href="/listings">Listings</a><a href="/calculator" class="active" aria-current="page">Mortgage Calculator</a><a href="/buyer">Buyer Intake</a><a href="/sell">Sell Your Home</a><a href="/neighborhoods/">Neighborhoods</a><a href="/local-professionals">Local Pros</a><a href="/about">About</a></nav>
     </div>
   </div>
 </header>
@@ -711,7 +711,7 @@
 
 <footer>
   <div class="footer-logo">The Nagel Team</div>
-  <nav class="footer-nav" aria-label="Footer"><a href="/calculator">Mortgage Calculator</a><a href="/buyer">Buyer Intake</a><a href="/sell">Sell Your Home</a><a href="/local-professionals">Local Pros</a><a href="/about">About</a></nav>
+  <nav class="footer-nav" aria-label="Footer"><a href="/listings">Listings</a><a href="/calculator">Mortgage Calculator</a><a href="/buyer">Buyer Intake</a><a href="/sell">Sell Your Home</a><a href="/neighborhoods/">Neighborhoods</a><a href="/local-professionals">Local Pros</a><a href="/about">About</a></nav>
   <div class="footer-rule"></div>
   <div class="site-legal">
     <p class="legal-agent"><strong>Isaac Nagel</strong>, REALTOR&reg; · Minnesota Real Estate License #41026683</p>
@@ -850,6 +850,14 @@ function costEdited(key, which) {
   calculate();
 }
 
+// Prefill from a link like /calculator?price=625000 (used by the Featured Listings page)
+(function () {
+  var p = parseInt(new URLSearchParams(location.search).get('price'), 10);
+  if (p > 0) {
+    document.getElementById('home-price').value = p;
+    document.getElementById('down-payment').value = Math.round(p * 0.1 / 1000) * 1000;
+  }
+})();
 calculate();
 
 // TODO: paste your unified Google Apps Script Web App URL here (same URL as your other 5 forms)

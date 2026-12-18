@@ -263,7 +263,7 @@ HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 HOUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>'
 STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>'
 
-NAV = [("/calculator", "Mortgage Calculator"), ("/buyer", "Buyer Intake"), ("/sell", "Sell Your Home"),
+NAV = [("/listings", "Listings"), ("/calculator", "Mortgage Calculator"), ("/buyer", "Buyer Intake"), ("/sell", "Sell Your Home"),
        ("/neighborhoods/", "Neighborhoods"), ("/local-professionals", "Local Pros"), ("/about", "About")]
 
 
