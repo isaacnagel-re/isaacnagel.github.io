@@ -656,7 +656,15 @@
         <div id="min-annual-income" style="font-size: 22px; font-weight: 600; color: var(--text);">$88,714</div>
       </div>
     </div>
-    <div style="margin-bottom: 8px;">
+    <div class="field" style="margin-bottom: 1.25rem;">
+      <label for="annual-income">Your household income (before taxes, optional)</label>
+      <div class="input-wrap">
+        <span class="prefix">$</span>
+        <input type="number" id="annual-income" placeholder="e.g. 95000" min="0" step="1000" oninput="calculate()">
+        <span class="suffix">/yr</span>
+      </div>
+    </div>
+    <div id="affordability-meter" style="margin-bottom: 8px; display: none;">
       <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
         <span style="color: var(--text-muted); font-weight: 500;">Your payment as % of income</span>
         <span id="affordability-pct" style="font-weight: 600; color: var(--text);">28%</span>
@@ -670,8 +678,8 @@
         <span>Stretched</span>
       </div>
     </div>
-    <div id="affordability-note" style="font-size: 13px; padding: 0.75rem 1rem; border-radius: 10px; margin-top: 1rem; line-height: 1.5; background: #EAF3DE; color: #3B6D11;">
-      ✅ At 28% of income, this payment is right at the comfortable threshold — a solid starting point.
+    <div id="affordability-note" style="font-size: 13px; padding: 0.75rem 1rem; border-radius: 10px; margin-top: 1rem; line-height: 1.5; background: #F4F2ED; color: var(--text-muted);">
+      Enter your income above to see what share of it this payment would take.
     </div>
   </div>
 
@@ -784,13 +792,22 @@ function calculate() {
   document.getElementById('min-monthly-income').textContent = fmt(minMonthly);
   document.getElementById('min-annual-income').textContent = fmt(minAnnual);
 
-  const pct = Math.round((payment / minMonthly) * 100);
-  const barPct = Math.min(pct, 100);
+  // Payment as % of the visitor's own income (bar scale 0-56%, so 28% sits in the middle)
+  const income = parseFloat(document.getElementById('annual-income').value) || 0;
+  const note = document.getElementById('affordability-note');
+  document.getElementById('affordability-meter').style.display = income > 0 ? '' : 'none';
+  if (income <= 0) {
+    note.style.background = '#F4F2ED';
+    note.style.color = 'var(--text-muted)';
+    note.textContent = 'Enter your income above to see what share of it this payment would take.';
+    return;
+  }
+  const pct = Math.round((payment / (income / 12)) * 100);
+  const barPct = Math.min(pct / 56 * 100, 100);
   document.getElementById('affordability-pct').textContent = pct + '%';
   const bar = document.getElementById('affordability-bar');
   bar.style.width = barPct + '%';
 
-  const note = document.getElementById('affordability-note');
   if (pct <= 28) {
     bar.style.background = '#1D9E75';
     note.style.background = '#EAF3DE';
@@ -864,7 +881,8 @@ function submitCalcLead() {
     propertyTaxMonthly: document.getElementById('tax-val').textContent,
     insuranceMonthly: document.getElementById('ins-val').textContent,
     pmiMonthly: document.getElementById('pmi-val').textContent,
-    minMonthlyIncome: document.getElementById('min-monthly-income').textContent
+    minMonthlyIncome: document.getElementById('min-monthly-income').textContent,
+    annualIncome: document.getElementById('annual-income').value
   };
 
   var btn = document.querySelector('#cta-card button');
