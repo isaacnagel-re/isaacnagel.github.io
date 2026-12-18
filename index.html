@@ -186,8 +186,38 @@
   .hero .fade:nth-child(2) { animation-delay: .08s; } .hero .fade:nth-child(3) { animation-delay: .16s; } .hero .fade:nth-child(4) { animation-delay: .24s; } .hero .fade:nth-child(5) { animation-delay: .32s; }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .js .reveal { opacity: 1; transform: none; } }
+
+  /* ---------- Reviews ---------- */
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  .review-card { position: relative; margin: 0; background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 1.6rem 1.5rem 1.4rem; display: flex; flex-direction: column; gap: 1rem; box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+  .review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .review-top { display: flex; align-items: center; justify-content: space-between; }
+  .review-mark { font-family: 'DM Serif Display', serif; font-size: 3.4rem; line-height: .6; height: 1.6rem; color: var(--gold); }
+  .review-stars { color: var(--gold); letter-spacing: 2px; font-size: 15px; }
+  .review-quote { font-size: 15px; line-height: 1.7; color: var(--text); flex: 1; }
+  .review-by { display: flex; align-items: center; gap: 12px; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .review-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--gold-light); display: grid; place-items: center; font-family: 'DM Serif Display', serif; font-size: 1.1rem; flex-shrink: 0; }
+  .review-who b { display: block; font-size: 14px; font-weight: 600; }
+  .review-who small { font-size: 12.5px; color: var(--text-muted); }
+  .reviews-more { margin-top: 1.5rem; text-align: center; }
+  .btn-navy { background: var(--navy); color: var(--white); }
+  .btn-navy:hover { background: var(--navy-mid); }
+  @media (max-width: 1000px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .reviews-grid { grid-template-columns: 1fr; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
+<style id="site-legal">
+  .site-legal { max-width: 760px; margin: 0 auto 1.1rem; font-size: 12px; line-height: 1.65; opacity: .92; }
+  .site-legal p { margin: 0 0 2px; }
+  .site-legal .legal-agent { font-size: 12.5px; }
+  .site-legal .legal-agent strong { font-weight: 600; color: inherit; }
+  .site-legal a { color: inherit; text-decoration: underline; text-decoration-color: rgba(200,153,58,.55); text-underline-offset: 2px; }
+  .site-legal a:hover { color: #C8993A; }
+  .site-legal .legal-links { margin-top: 8px; display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; font-weight: 600; letter-spacing: .02em; }
+  .site-legal .legal-links a { text-decoration: none; color: #C8993A; }
+  .site-legal .legal-links a:hover { color: #E8BC6A; }
+  .site-legal + .equal-housing, .site-legal ~ .equal-housing { margin-top: 2px; }
+</style>
 </head>
 <body>
 
@@ -211,6 +241,7 @@
         <a href="/buyer">Buyer Intake</a>
         <a href="/sell">Sell Your Home</a>
         <a href="/local-professionals">Local Pros</a>
+        <a href="/about">About</a>
       </nav>
     </div>
   </div>
@@ -312,6 +343,18 @@
     </div>
   </section>
 
+  <section class="reveal" data-reviews="3" hidden aria-labelledby="reviews-title">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Client reviews</div>
+        <h2 class="section-title" id="reviews-title">Trusted by our clients.</h2>
+      </div>
+      <p class="section-sub">Real words from people we've helped buy, sell and rent.</p>
+    </div>
+    <div class="reviews-grid"></div>
+    <div class="reviews-more"><a class="btn btn-navy" data-reviews-more hidden target="_blank" rel="noopener">Read more reviews <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+
   <section class="contact-card reveal">
     <div>
       <div class="section-label">Get in touch</div>
@@ -326,6 +369,7 @@
   </section>
 
 </main>
+<script src="/reviews.js" defer></script>
 
 <footer>
   <div class="footer-logo">The Nagel Team</div>
@@ -334,8 +378,15 @@
     <a href="/buyer">Buyer Intake</a>
     <a href="/sell">Sell Your Home</a>
     <a href="/local-professionals">Local Pros</a>
+    <a href="/about">About</a>
   </nav>
   <div class="footer-rule"></div>
+  <div class="site-legal">
+    <p class="legal-agent"><strong>Isaac Nagel</strong>, REALTOR&reg; · Minnesota Real Estate License #41026683</p>
+    <p>Keller Williams Premier Realty Lake Minnetonka · 13100 Wayzata Blvd, Minnetonka, MN 55305 · <a href="tel:9524750111">(952) 475-0111</a></p>
+    <p>Each Keller Williams office is independently owned and operated. &nbsp;<span class="eho">⌂ Equal Housing Opportunity</span></p>
+    <p class="legal-links"><a href="/about">About Isaac</a><a href="/privacy">Privacy Policy</a></p>
+  </div>
   &copy; 2026 Isaac Nagel · The Nagel Team · Keller Williams Premier Realty · Lake Minnetonka
 </footer>
 

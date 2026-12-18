@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — The Nagel Team | KW Premier Realty</title>
+<meta name="description" content="How The Nagel Team at Keller Williams Premier Realty collects, uses and protects the information you share on isaacnagel.com.">
+<meta name="theme-color" content="#0F1F3D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0F1F3D;
+    --navy-deep: #0A1530;
+    --navy-mid: #1B3060;
+    --gold: #C8993A;
+    --gold-light: #E8BC6A;
+    --cream: #F8F6F1;
+    --sand: #EFEAE0;
+    --white: #FFFFFF;
+    --text: #0F1F3D;
+    --text-muted: #6B7A94;
+    --border: rgba(15,31,61,0.10);
+    --shadow-sm: 0 1px 2px rgba(15,31,61,0.06), 0 2px 8px rgba(15,31,61,0.04);
+    --shadow-lg: 0 18px 40px -12px rgba(15,31,61,0.22), 0 4px 12px rgba(15,31,61,0.06);
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15,31,61,0.94);
+    -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid rgba(200,153,58,0.22);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.85rem 1.5rem; max-width: 1240px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 0.85rem; }
+  .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); box-shadow: 0 0 0 4px rgba(200,153,58,0.14); }
+  .header-name { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.55); letter-spacing: 0.14em; text-transform: uppercase; }
+  .logo { display: block; font-family: 'DM Serif Display', serif; color: var(--gold); font-size: 1.45rem; line-height: 1.1; text-decoration: none; }
+  .header-contact { display: flex; gap: 1rem; margin-top: 2px; flex-wrap: wrap; }
+  .header-contact a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.85); text-decoration: none; transition: color .15s; }
+  .header-contact a:hover { color: var(--gold-light); }
+  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .kw-line { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); }
+  .kw-line span { color: rgba(255,255,255,0.7); font-weight: 500; }
+  .header-nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 4px; border-radius: 999px; }
+  .header-nav a { font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.72); text-decoration: none; padding: 6px 13px; border-radius: 999px; transition: background .2s, color .2s; white-space: nowrap; }
+  .header-nav a:hover { color: var(--navy); background: var(--gold-light); }
+  @media (max-width: 760px) {
+    .header-inner { justify-content: center; text-align: center; }
+    .header-right { align-items: center; width: 100%; }
+    .header-nav { justify-content: center; }
+    .header-contact { justify-content: center; }
+    .brand { flex-direction: column; gap: 0.5rem; }
+    header { position: relative; }
+    .header-nav { background: none; border: none; padding: 0; gap: 6px; }
+    .header-nav a { border: 1px solid rgba(255,255,255,0.16); padding: 5px 11px; }
+    .eyebrow { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; color: var(--white);
+    background:
+      radial-gradient(900px 500px at 85% 10%, rgba(200,153,58,0.22), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(27,48,96,0.9), transparent 70%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    padding: 4.5rem 0 7.5rem;
+  }
+  .hero-waves { position: absolute; inset: auto 0 0 0; height: 260px; opacity: 0.18; pointer-events: none; }
+  .hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 70px; background: var(--cream); clip-path: ellipse(62% 100% at 50% 100%); }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center; position: relative; z-index: 1; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); background: rgba(200,153,58,0.12); border: 1px solid rgba(200,153,58,0.35); padding: 7px 14px; border-radius: 999px; margin-bottom: 1.4rem; }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 0 4px rgba(232,188,106,0.25); }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(2.3rem, 5.2vw, 3.9rem); line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 1.25rem; }
+  .hero h1 em { font-style: italic; color: var(--gold-light); background: linear-gradient(90deg, var(--gold-light), var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: 0.08em; }
+  .hero-lede { color: rgba(255,255,255,0.72); font-size: 1.08rem; font-weight: 300; line-height: 1.7; max-width: 480px; margin-bottom: 2rem; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 2.25rem; }
+  .hero-points { display: flex; gap: 1.5rem; flex-wrap: wrap; list-style: none; }
+  .hero-points li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: rgba(255,255,255,0.7); }
+  .hero-points svg { width: 18px; height: 18px; color: var(--gold-light); flex-shrink: 0; }
+
+  .portrait { position: relative; justify-self: center; width: min(360px, 100%); }
+  .portrait-frame { position: relative; border-radius: 200px 200px 28px 28px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.6); border: 1px solid rgba(232,188,106,0.4); }
+  .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .portrait::before { content: ''; position: absolute; inset: -14px -14px 14px 14px; border: 1.5px solid rgba(200,153,58,0.55); border-radius: 210px 210px 34px 34px; z-index: -0; }
+  .portrait-badge { position: absolute; left: -28px; bottom: 34px; background: var(--white); color: var(--navy); border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; }
+  .portrait-badge .dot { width: 38px; height: 38px; border-radius: 12px; background: var(--navy); display: grid; place-items: center; color: var(--gold-light); }
+  .portrait-badge .dot svg { width: 20px; height: 20px; }
+  .portrait-badge b { display: block; font-size: 13.5px; font-weight: 600; }
+  .portrait-badge small { font-size: 12px; color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .hero { padding: 3rem 0 6rem; text-align: center; }
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-lede { margin-left: auto; margin-right: auto; }
+    .hero-ctas, .hero-points { justify-content: center; }
+    .portrait { width: min(250px, 72%); order: -1; }
+    .portrait-badge { left: 50%; transform: translateX(-50%); bottom: -22px; white-space: nowrap; }
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-size: 14.5px; font-weight: 600; text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s, color .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); box-shadow: 0 10px 24px -8px rgba(200,153,58,0.65); }
+  .btn-gold:hover { box-shadow: 0 14px 30px -8px rgba(200,153,58,0.8); }
+  .btn-ghost { color: var(--white); border: 1.5px solid rgba(255,255,255,0.28); }
+  .btn-ghost:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  .btn-outline-gold { color: var(--gold-light); border: 1.5px solid rgba(232,188,106,0.6); }
+  .btn-outline-gold:hover { background: rgba(232,188,106,0.1); }
+  .btn-outline-white { color: rgba(255,255,255,0.8); border: 1.5px solid rgba(255,255,255,0.2); }
+  .btn-outline-white:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+  /* ---------- Sections ---------- */
+  main { padding: 1rem 0 5rem; }
+  section { margin-bottom: 4.5rem; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
+  .section-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.15; color: var(--navy); }
+  .section-sub { color: var(--text-muted); font-size: 15px; max-width: 380px; line-height: 1.6; }
+
+  /* Open house strip */
+  .oh-strip { position: relative; overflow: hidden; border-radius: 24px; background: linear-gradient(120deg, var(--gold) 0%, var(--gold-light) 100%); padding: 2rem; display: grid; grid-template-columns: 0.9fr 1.1fr 1.1fr; gap: 1.25rem; align-items: stretch; box-shadow: 0 24px 48px -24px rgba(200,153,58,0.7); }
+  .oh-strip::after { content: ''; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; border: 40px solid rgba(255,255,255,0.12); pointer-events: none; }
+  .oh-intro { display: flex; flex-direction: column; justify-content: center; color: var(--navy); }
+  .oh-intro .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: var(--navy); color: var(--gold-light); padding: 6px 12px; border-radius: 999px; margin-bottom: 0.85rem; }
+  .oh-intro .pill i { width: 7px; height: 7px; border-radius: 50%; background: #5BE38E; box-shadow: 0 0 0 0 rgba(91,227,142,0.7); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(91,227,142,0.6); } 70% { box-shadow: 0 0 0 8px rgba(91,227,142,0); } 100% { box-shadow: 0 0 0 0 rgba(91,227,142,0); } }
+  .oh-intro h2 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.75rem; line-height: 1.15; }
+  .oh-card { position: relative; z-index: 1; background: rgba(255,255,255,0.92); border-radius: 18px; padding: 1.35rem 1.4rem; text-decoration: none; color: var(--navy); display: flex; gap: 1rem; align-items: flex-start; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s; }
+  .oh-card:hover { transform: translateY(-4px); background: var(--white); box-shadow: var(--shadow-lg); }
+  .oh-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .oh-card p { font-size: 13.5px; color: rgba(15,31,61,0.7); line-height: 1.5; margin-bottom: 10px; }
+  @media (max-width: 860px) { .oh-strip { grid-template-columns: 1fr; padding: 1.5rem; } }
+
+  /* Icon tile */
+  .icon { width: 48px; height: 48px; border-radius: 14px; background: var(--navy); color: var(--gold-light); display: grid; place-items: center; flex-shrink: 0; transition: transform .3s var(--ease), background .3s; }
+  .icon svg { width: 24px; height: 24px; }
+  .arrow { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--gold); }
+  .arrow svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+  .oh-card .arrow { color: var(--navy); }
+
+  /* Tools grid */
+  .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+  .tool-card { position: relative; background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 1.6rem 1.5rem 1.5rem; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 0.9rem; box-shadow: var(--shadow-sm); overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+  .tool-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .tool-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(200,153,58,0.35); }
+  .tool-card:hover::before { transform: scaleX(1); }
+  .tool-card:hover .icon { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); transform: rotate(-6deg); }
+  .tool-card:hover .arrow svg, .oh-card:hover .arrow svg { transform: translateX(4px); }
+  .tool-card h3 { font-size: 17px; font-weight: 600; }
+  .tool-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; flex: 1; }
+  @media (max-width: 1000px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .tools-grid { grid-template-columns: 1fr; } }
+
+  /* Contact */
+  .contact-card { position: relative; overflow: hidden; border-radius: 28px; color: var(--white); padding: 3rem; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: center;
+    background: radial-gradient(600px 300px at 100% 0%, rgba(200,153,58,0.25), transparent 60%), linear-gradient(135deg, var(--navy-mid), var(--navy) 60%, var(--navy-deep)); box-shadow: var(--shadow-lg); }
+  .contact-card h2 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; margin-bottom: 0.85rem; }
+  .contact-card h2 em { color: var(--gold-light); }
+  .contact-card p { color: rgba(255,255,255,0.7); font-size: 15.5px; line-height: 1.7; max-width: 460px; }
+  .contact-btns { display: flex; flex-direction: column; gap: 10px; }
+  .contact-btns .btn { width: 100%; }
+  @media (max-width: 760px) { .contact-card { grid-template-columns: 1fr; padding: 2rem 1.5rem; text-align: center; } .contact-card p { margin: 0 auto; } }
+
+  /* Footer */
+  footer { background: var(--navy-deep); color: rgba(255,255,255,0.55); padding: 2.5rem 1.5rem; text-align: center; font-size: 12.5px; }
+  .footer-logo { font-family: 'DM Serif Display', serif; color: var(--gold); font-size: 1.35rem; margin-bottom: 0.9rem; }
+  .footer-nav { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .footer-nav a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 13px; }
+  .footer-nav a:hover { color: var(--gold-light); }
+  .footer-rule { width: 48px; height: 1px; background: rgba(200,153,58,0.5); margin: 0 auto 1.1rem; }
+
+  /* Reveal on scroll (only when JS is running) */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .hero .fade { animation: rise .9s var(--ease) both; }
+  .hero .fade:nth-child(2) { animation-delay: .08s; } .hero .fade:nth-child(3) { animation-delay: .16s; } .hero .fade:nth-child(4) { animation-delay: .24s; } .hero .fade:nth-child(5) { animation-delay: .32s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .js .reveal { opacity: 1; transform: none; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<style id="site-legal">
+  .site-legal { max-width: 760px; margin: 0 auto 1.1rem; font-size: 12px; line-height: 1.65; opacity: .92; }
+  .site-legal p { margin: 0 0 2px; }
+  .site-legal .legal-agent { font-size: 12.5px; }
+  .site-legal .legal-agent strong { font-weight: 600; color: inherit; }
+  .site-legal a { color: inherit; text-decoration: underline; text-decoration-color: rgba(200,153,58,.55); text-underline-offset: 2px; }
+  .site-legal a:hover { color: #C8993A; }
+  .site-legal .legal-links { margin-top: 8px; display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; font-weight: 600; letter-spacing: .02em; }
+  .site-legal .legal-links a { text-decoration: none; color: #C8993A; }
+  .site-legal .legal-links a:hover { color: #E8BC6A; }
+  .site-legal + .equal-housing, .site-legal ~ .equal-housing { margin-top: 2px; }
+</style>
+<style id="page">
+  .header-nav a.active { color: var(--navy); background: linear-gradient(135deg, var(--gold-light), var(--gold)); }
+
+  .page-hero { position: relative; overflow: hidden; color: var(--white); text-align: center; padding: 3.75rem 1.5rem 6rem;
+    background: radial-gradient(800px 420px at 85% 0%, rgba(200,153,58,0.22), transparent 60%), radial-gradient(700px 420px at 0% 100%, rgba(27,48,96,0.9), transparent 70%), linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); }
+  .page-hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 60px; background: var(--cream); clip-path: ellipse(62% 100% at 50% 100%); }
+  .page-hero .eyebrow { margin-bottom: 1.1rem; }
+  .page-hero h1 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.3rem); line-height: 1.08; margin-bottom: .75rem; }
+  .page-hero p { color: rgba(255,255,255,0.7); font-size: 1rem; }
+  @media (max-width: 760px) { .page-hero .eyebrow { display: inline-flex; } }
+
+  .policy { display: grid; grid-template-columns: 240px 1fr; gap: 3rem; align-items: start; max-width: 1020px; margin: 0 auto; }
+  .toc { position: sticky; top: 110px; background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 1.25rem 1.25rem 1rem; box-shadow: var(--shadow-sm); }
+  .toc b { display: block; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: .6rem; }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc li { counter-increment: toc; }
+  .toc a { display: block; padding: 5px 0; font-size: 13.5px; color: var(--text-muted); text-decoration: none; }
+  .toc a::before { content: counter(toc, decimal-leading-zero) "  "; color: rgba(200,153,58,.8); font-weight: 600; font-size: 12px; }
+  .toc a:hover { color: var(--navy); }
+  .policy-body { background: var(--white); border: 1px solid var(--border); border-radius: 24px; padding: 2.75rem 3rem; box-shadow: var(--shadow-sm); }
+  .policy-body .intro { font-size: 16.5px; line-height: 1.8; color: #2A3A57; padding-bottom: 1.5rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--border); }
+  .policy-body h2 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.55rem; color: var(--navy); margin: 2.25rem 0 .75rem; scroll-margin-top: 110px; }
+  .policy-body h2:first-of-type { margin-top: 0; }
+  .policy-body h3 { font-size: 15px; font-weight: 600; margin: 1.25rem 0 .4rem; }
+  .policy-body p, .policy-body li { font-size: 15px; line-height: 1.75; color: #2A3A57; }
+  .policy-body p { margin-bottom: .85rem; }
+  .policy-body ul { margin: 0 0 1rem 1.2rem; }
+  .policy-body li { margin-bottom: .35rem; padding-left: .25rem; }
+  .policy-body li::marker { color: var(--gold); }
+  .policy-body a { color: var(--navy); text-decoration-color: var(--gold); text-underline-offset: 2px; }
+  .callout { background: var(--cream); border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin: 1rem 0 1.25rem; }
+  .callout p:last-child { margin-bottom: 0; }
+  .contact-box { margin-top: 1rem; background: var(--navy); color: rgba(255,255,255,.8); border-radius: 18px; padding: 1.5rem 1.75rem; }
+  .contact-box p { color: rgba(255,255,255,.8); margin-bottom: .2rem; }
+  .contact-box b { color: var(--white); }
+  .contact-box a { color: var(--gold-light); }
+  @media (max-width: 860px) { .policy { grid-template-columns: 1fr; gap: 1.5rem; } .toc { position: static; } .policy-body { padding: 2rem 1.4rem; } }
+  main { padding-top: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACQAJADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDB+GcLPYw4HYV6QtlNgEDjFcV8LFX+zYMAcKK9KPQduK4JTdzaME0Y9yhSMhhXL6nbxSyEMorsNTI2H1rlr7HmVpF3Rm1ZnK+I9Kh+znAHSvEfGVmI7/bFwc9q9+8Q827fSvFPFCBtZTPTdzW9MiTsVvDcWqIowzFfauntNVvLKQLLuIFa2kHS9P09bq6JAxwgGWb6Vz+r32raxcN/Z9ittF2YLk4z61hOUU9TppU5y2O50TxAZowdrlR1+U10dtqME4APBrxddC8Q/ekkulIPCkkE/wCcVesNA8YKDLZS3bqpyWBJ5+lYOcO51rD1Ox2/jUL5LMjDNcZ4b1ia3vvLZN4z64qe9k8RtbeVqVrJHJjAZ12bvz71m+HrS5OoYmiaNg3IIpcsZIhuVN9j16x1OSW0XEIA+tEpeU5YUaLbH7IvHatD7PxnGKxVNR2RUqrluzKkiLJ0rC1TRBdKdy5zXYi3B7H8qnhsd6/d/Srvy6mfxaHm2l+F0gkOE710sGmCGDAGK6hdPVTkR8/SoZrdgSNh/KnGfMDjylf4TWc8ljCQCBgV6udMmKAn0rnfhJYRnTLcqBjaK9UazQRD6V7Dw8ep4nt5PY87vtIYgk5rDudHBk5Fel6jBGFNctqCqkmAO9CoIFWZwfiTS0W3bA7V4hrelS3XieK2hG5mb5VHVj6CvdfiXrNtouiT31xztG1E7ux6KK434aaNKV/t/UlD3t0CyAjiNT6emf6Vy4qssPHTc9HAYaWKnrsjR8NeDrKGBG1GHz5io/d5yq+3vXZ6Xo1hbKFhs4EGc8IKl063JIyeT1PpXQWdsgQfoK+dnVlJ3Z9pRw8KcUkimNJtJyGlt4nI7lamfTY1+5GiD0UYrYtogeMCrDQIoJJ5xUam2hxWtaVb3VrJBc28dxCwwUdc15df6Db+HNUjnmkL6U77fNk627E8K3qp6Bvzr3e8hjK4U81yPiTSre6tZoZolkhlRkkRujKeta0K7py12OXGYKNaHmaWgaBBLYqyKrAqCCOhFXH8PKOkY/Ksf4Eaq8N1d+CNScyXFhEJrCZz81xbE9/9pTwfavUp4o0PK17sYRnHmR8jU5qcnF7o4M6Cg/5Z1Zt9FTbgoB+FdYyQjnAppEXoKHRTEqjTOXfR0QZIGKqNpKu/3K6yZIicURxRjsKUaKRUqrZw3wfuR/ZVuM/wivVJZh5I57V4l8IZyumwDP8ACK9djkZol57V6kpHibaFe/JINc1qKfvc10l30PNYGojL1SJPCfi+76347s9DViLaxQSSjsZG55+gx+dd9o0EaW9ukY+VUCivPrndcePdZmUbpZL1kX2AwP5CvQba5gs4A08gjhROWJr5jMJudRn3GUU1TpI24gUYBBk1sWdvdPjORXG2fjHSopCZ1EaqeAXBYjHXHatWL4meHsBLVpJ5iOAFwP1rijRl1PY9vDozr4IbhBk5NPeOZ+AMnvVXw34u0zVWWJY2QnoT3rpXeCGAz7RjGfrT9mL2tuhzsmnXG3cTkVj6jbOmRINwNL4n8Yz2skn2K3EqKvcHg+lcpd+KtZ1BCItKkWQdPKQt+ZPA/Wj2Dew3iEtzM8UTTeHdd0rxRZKDcabc7iP78L8Oh9QRn8a+gp4GureOeAFo5UDofUEZH6GvnDVL+41LT7nT9Rj8u+ELSIChXco/w7/WvqT4b24m8AeH5GbeW02A7j3+QV7WWtqLhLofL5xBOopx6nM3tpPGmSCDWdbmZ3K4PFejanp6uhG2sSw0pPtTfLXpckWeLzyTsc4lpcPKAFJrRj0q6252119ppkasDtFaK2abcbRRaKK95nyn8LgRbwAHjAr2iyTNumfSvG/hKvmWkD/7Ir2i2+WBfpWsjg6kVxCCOKwtRhAfmtyebGRWFq1ykaPJIwVFBJJ7ChOwWu7I8BtBj4karD/dupjj/gX/ANet3VLQ6pqaWs7SLZ26h2Cvjex6fgKoTW8Z+KmozRIfKnTz1cgj723PB9812505JtPOxtsr9D1r5jFTUaraPu8BTk6Ki1YzLN/DEMDCays0iiJ3zS7VQH3duv4Zrn9d1HwPPKzaX/Z08y53SW8hwoBx1KgHn3q3L8ONOvblrnVZL7UTn5I2lwiD0C9K1NO8GabYhlstIgtVk+/n5i/OeR06+tRGcLavU63TquWySKPguW4tNXinkV1t3XMfoff3r1jUdSf+zfkPVa4BrQQmOGJUjVPlRUUAL9AK6qaKV9LVh8xUZI9RXPKV3c7qVL3Xc4PxR4rsdB1HytQlWIIAZWCGTZkZAIHTj1Ird0Xx54avrSNbPUoklcDYl3btb+ZlQ3yseDwQeM9avS6ZDeDc9vbyN1O+FW3fXjmq114X8N3cHlXPh+wfHpwufXb68VqpU7a7nM6Vbm916FfxRZrqMMd8iDzYyVZsclWUgjPpyPyr6M8BW/2TwToVqQAYtOt0OPURrmvAbOyt9O0uTTYFIgwSgLFtvtz2r2n4S64ms+EIB5Txy2J+xybjkMUUYYfUEV35bUTk4njZzRajGZ1F5jYayNOGLmT61q3h+Q81kWZxcPXspnzctzbhxViqUL1P5gx1qGaJnyl8G3B023H+yK9miGYAB6V4h8GiTp8Bz/CK9ytABbrnritGzhtqZ90hB61yfjW1lvtCvrOGUxSSwsEcdQe1djfEc1zmosMkHkd6fKpRafUITdKopro7ni+h2l5ZiykvLmW4dIHh3SNkr8wIGep716RpG2S3RcjJWuS8Tqtq8BUcJOwZfqOv862tAuwBGxPGK+VqRfU/R4Ti6jcdnr952MOmh4x8o/AU6SwWCNixCjHU0+z1JY4clhwPvHriq896l6GbdiDpk96xsjscmch4h1Gz02KXUry4gtraNtqtM4Vc/U+tdLo3ibTJfDT3B8gKkRfzN428dST0xivOfGMGmX2ow20zR3cEcvmLFJHvG7p64/StzRbTT9PUrGGMcgYpHswpbqeO9bKKSMfa6nVeDdR0vVrf7VBcxz2sgLJLEcgEHBH0rek06Nl8xNsin+IVwXgLWNMiurmLyWgnldjLu4Unviu2024a1uPKD+ZbP9z2rKSSdi1O+qZm6va+TliMcciu3+CbJF4bvI1AB+3uzH1yq8/pXJ+KHDw4UdTgmr3wT1D/AImGsaY7YOUuEX/x0/0rty92qnkZ2+agn5nqlzJ8hrLt3/fn3q7cH92azYcifNe05HyltTUWUjvThOaijXNOaOlzMtRPlf4LSg6Zb/7or3C2l/cL9K8E+DUpXT7aJeoUZr3ixQ/ZlJ9K05tTj5SteOTmuf1I/NW/egAmud1NgCea0izOUTy74rXZs72zjCHZcHJKjuPU/Stfw0UmhGWxnlRn2zWF8cYXl0GG8h3F7aYH5euG4P8ASo/h/q63lnCxKKzKAy91HQ/jXi4+laV11PqcpxLlBJ7rT7j0ya2Z9LYoxYZGQPSuA8ReNNP0m/ey1af7A5/1cbA5kHqPyrv9HvYwXt2O4SDBB6DNN8UeHNG8QacovbOGU5/duyglCO4PavMhZS9495tyWjPPtHd7i5+2Wmg3s/yGYO0LEbN33gOOM8V6FbN4ouWS3Pg6bzQhZAYsKFHGeTis3RD4g0Jlto7y4S3QMqyRgP8AKTk9ef8ACupHi3xBLho9S2hlKAJajj35710JQN40ayXuKLXq/wDI4XXTLo3n6lrHh+6toIwHmuFTAj3DOTjPYfpWx4I1q012GK70q5+12Tv8r9hjjipNX0rXNehkstRu7iawl2rN5x4kUDHI78V0emWNlpdpbR2lvFBDF8oCIAAMYFY1eW2m5FSEoP3mvkHiBUWMk9FGeTWN8E5zL8T9SRJQUjsmZwP9plA/z703xVqQS1uXkkRQoJyxwPcZqD9l4Pf6v4m1t1IQ+XAjAfKOScZ7npn8K2wa5Zcx5GZzvS5T3W7nVBhulZZvIw4II61U8TXEkEDSBsqB1FcFY+JBNqQtzJkhuea9B4uJ824NM9gsZA8YNWSy/WsDSrxZIURDkkdq24IjtGR+ZpxxKlsacjPkH4U3KW1tCOA1e6aZe77VBnPFfM3w/v2knjVD8oxk19A+GJFNupeQHiuim7o4o3sat9ITmub1ViQa6K8KMuQawNTVSvHWuqJlJHFeLVSexkglAaN1KsD3FeKabqEnhfXzZh827SFldzjH4969p8W8QNg9q8mvtD/t+2vYSuGglHlyY4Dlc7SfoM1hjIx9nzM7ctlP2vLHqeh6L4piu9rrPlsY+UV6Rot6lxbrltyN8qg/zr5IsLu/0K/FtOlxCYyRsZshyeMg8cV694D8Xwx2sAnkwS2wg9fWvCrUbao+ooYm7tI9q+xMH2rc7UJ5NQfZZUvRM1zF5YG0jaMg9jmsXT/EKy2kbrKCWJ2nPQ9Ofzqnd+Jds6lmBjIJKnuR1/WsVzHepwep3uIyoTzy+B/EaytV1BY4jGNoP19Kw01yIR+YGBB3ZLHHAPX+lcL488Um2lUJLHuA3A552lalRcmZ1akYrQpfEHW7i/uhplkvmS3UgiEacsSeBx3r6K+GHhg+D/A1rpURLXBzNcsTkmRuv5cD8K8h/Zo8Hrquq3HivVo3+0Q4FpC//LMNk7/yHFfScGko65LN+dehGl7lkeFiKvNPU868UatJHHLHKCpwevevCbLVbmDxtLICRE54Hoc819GeOvBf26NpVvHiYdAOa8jn8JfYr3zLtVZiflYDrXH7Hll7xz1YOpZo9O+HupRy4Lylmr0m3ZHUEKa85+HXhWa0AuWlwXAIU9q9OtLeVEAJBFdmHpu2hMlZan52eAJp18tYzjFe5+Gr6dYkV5DnFeSfCqzju7WGQgZOM171pGnW62qblGQODXswo2R406mti9FcOYwck8VQvpyauyqsabV6Vz3iPVLDSbF73UrqO2gQElnPJ9gOpPsK2UbGblc5H4natFpGiz30xX5Vwin+Nz0UUfs+aJHr/wAK7wNKr6he6lNOJW7TJgKpPoV4/GvEPif4suvFWredhobGElbaEnoP7zf7R/TpXp/7JXiJLfU9Q8MXEmPtQF3aA/314cD/AIDg/gazxFPnptM9DB3oyUupY8aeEo78SR3UEkcsZIIPDIw6j2Iryy+0jVfDN0ZCJLi3U5Vl5/Mdq+1fE/hiHxDaNNAqR6mq/wAXCzgdAT2PofzryXU/DwMstrcQNFNGdrxuuGU+4rwZc+HfK9UfSwjDFLmjpI8S0nxpfWMEsDO7MY2WPJ9ep/r+VWZ/GE015GqyHy43Urj+IEHcfwzXW638PLG5ldxC0cjdXjOP06Vjn4XzmYFLhjGBgKydPfjrVKdJ6kujWjoV5PGcjwTEzAQyHCL3weuPbP8AKtPwV4c1PxVqUerasgSxTBC4IMuOFH+7XU+EfhRpNm63eobr1x9xZFxGP+A9/wAa9Igs44YtqqFVfuqowBWM6kY/Cb08NOT986T4S3Nrphv1mkWJZJ4YYwT1JVtoH15Fer2V/C4ADCvmi0eTXYPiBoVpI6SQaRFJbujYZJk3yqwPYhkXn2rA8D/tFiK2gg8TWM0UwAV7q2AdXwPvFCQQT14zXbh6dSVFSgeXj3GGIkmfVniGVfJLZ4xXk/iW/tmu4Yyy7hJnGazZPiXY6/pzvoet2l4NuTGDiRfqpwR+VePa3r9/N4lS2Mr+ax3A+lZzoym7vQ5lioxVkfXPhS8jltoyjA4A6V18Uv7oZNfNPhDXdbsoUCzqenBFemaV4gvbi3BeUbq3pKUFYidaEz5c+G0Qt40jUbQpxXrX9pQ2dh508yRRIMu7sFVR7k18+p42t9LLLp8BuGzwzfKn+JrmvEvinW/ELhb+8doVOUgX5Y1/4COp9zk16GG9o43mrHkLDyk7s9b8cfGS1tw9n4bjW6m6G6lX92v+6vVvqcD6143qmrajr19JeandzXUv96Rs49gOgHsKzwmByan0wApKx/v4FdsUdMacYLQqXcXHI5q/4P1W70HX7HWLI4uLKZZUH94Dqp9iMj8abdoOuO1Voz5RB7npTcSrn6C+HNVtNZ0LT9Y0+QPBdQJKhHoR0PuOn4Va13w3ZeJ7YFyLfUI1xFcKOf8Adb1H8q8S/ZH8TLd6Vd+EriXMlqftFsCeTGx+YD6Nz/wKvoK13QXFebWpK7jJaHXSqyi1OLszya90G50+6a01C38udOno49Qe4p0NlEBygr23UNMsdbsPIvUGQMpIOGQ+oNeZarpkli8jW8kd5bKxXz4eVBHY+h/SvHr4SVLVao+iwmPhX0lpIyhFGiYUVn6xciG0YAgcdavzsQvX61yXjO6ZLeVVOMISK4Zdj0k7K5Y/ZotTf+IPFupSjcl5OLZc/wB1Izn/ANDr5d8Q2L6frOoadIhD2lzJA4I/uuQD+VfW3wAvdK8J+A7fVtbkkhS+vZ1jKxliWJPJA/hwvWvFP2mtBGk/Epr6EL5GqwCcFful1O0kfUBT+NfTZcrQ5e58lmTvVbPIoJGilDBmVl6OpwR+Nbml+Ir+z1CO8nY3pjGAZGO7H1rHmg3ElODTYsqMEcV3SgpLVHn3PePCHxM0K7VILqRrCfoBN9w/Run54r0Cz8b6db4U3AI/2eR+Yr5MKgjIqSCe4tzmKV0I6bWIrL2EUS432Z//2Q==" alt="Isaac Nagel">
+      <div>
+        <div class="header-name">Isaac Nagel</div>
+        <a class="logo" href="/">The Nagel Team</a>
+        <div class="header-contact">
+          <a href="tel:9524666356">(952) 466-6356</a>
+          <a href="mailto:IsaacNagel@KW.com">IsaacNagel@KW.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="kw-line">KW Premier Realty <span>· Lake Minnetonka</span></div>
+      <nav class="header-nav" aria-label="Main">
+        <a href="/calculator">Mortgage Calculator</a>
+        <a href="/buyer">Buyer Intake</a>
+        <a href="/sell">Sell Your Home</a>
+        <a href="/local-professionals">Local Pros</a>
+        <a href="/about">About</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="eyebrow">Your privacy</div>
+  <h1>Privacy Policy</h1>
+  <p>Effective December 18, 2026</p>
+</div>
+
+<main class="wrap">
+  <div class="policy">
+    <nav class="toc reveal" aria-label="On this page"><b>On this page</b><ol><li><a href="#collect">Information we collect</a></li><li><a href="#use">How we use it</a></li><li><a href="#share">When we share it</a></li><li><a href="#contact-prefs">Calls, texts &amp; email</a></li><li><a href="#tech">Cookies &amp; technical data</a></li><li><a href="#keep">Storage &amp; security</a></li><li><a href="#choices">Your choices</a></li><li><a href="#other">Other things to know</a></li><li><a href="#reach">Contact us</a></li></ol></nav>
+
+    <article class="policy-body reveal">
+      <p class="intro">This website, isaacnagel.com, is run by Isaac Nagel of The Nagel Team, a real estate team with Keller Williams Premier Realty Lake Minnetonka. This policy explains what information we collect when you use our forms and tools, how we use it, and the choices you have. In this policy, "we," "us" and "our" mean Isaac Nagel and The Nagel Team.</p>
+
+      <h2 id="collect">Information we collect</h2>
+      <p>We only collect what you choose to give us through the forms on this site. Depending on the form, that can include:</p>
+      <ul>
+        <li><b>Contact details:</b> your name, phone number and email address.</li>
+        <li><b>Home search details</b> (Buyer Intake, mortgage calculator and open house forms): budget, timeline, preferred areas, home features, pre-approval status, whether you're a first-time buyer, and any notes you add.</li>
+        <li><b>Property details</b> (Sell Your Home form): your property address, timeline and information about the home.</li>
+        <li><b>Rental inquiry and application details:</b> occupation, income, approximate credit score, number of occupants, pets, rental history, references, employer information, answers to eviction and criminal history questions, and any pay stubs you upload.</li>
+        <li><b>Contest entries</b> (Guess the Price): your contact details and your price guess.</li>
+      </ul>
+      <p>The mortgage calculator runs in your browser. The numbers you type into it are not sent to us unless you also fill out its contact form.</p>
+
+      <h2 id="use">How we use it</h2>
+      <ul>
+        <li>To respond to you and provide the real estate services you ask about, such as finding homes, preparing a home valuation, or answering questions.</li>
+        <li>To review and process a rental application, including verifying the information you provide.</li>
+        <li>To run open house contests, contact entrants and notify the winner.</li>
+        <li>To send you listings or market updates you asked for. You can stop these at any time.</li>
+        <li>To keep the records that Minnesota law and our brokerage require.</li>
+      </ul>
+      <div class="callout"><p><b>We do not sell your personal information,</b> and we do not share it with other companies for their own marketing.</p></div>
+
+      <h2 id="share">When we share it</h2>
+      <p>We share your information only when it's needed to help you, or when we're required to:</p>
+      <ul>
+        <li><b>Our brokerage.</b> Keller Williams Premier Realty may access transaction and client records as our supervising broker.</li>
+        <li><b>Property owners and managers.</b> If you apply for a rental, we share your application with the owner or manager of that property so they can make a decision.</li>
+        <li><b>Professionals you ask us to connect you with,</b> such as a lender, inspector or contractor, and only with your OK.</li>
+        <li><b>Service providers</b> that help us run this site and store form submissions (see below). They may use your information only to provide their service to us.</li>
+        <li><b>Legal reasons.</b> When required by law, court order or a government agency, or to protect the rights and safety of our clients and others.</li>
+      </ul>
+
+      <h2 id="contact-prefs">Calls, texts &amp; email</h2>
+      <p>When you check a consent box on one of our forms, you agree that we may contact you by phone, text message or email about your inquiry. Message and data rates may apply. You can opt out at any time: reply <b>STOP</b> to any text message, use the unsubscribe link in any marketing email, or just tell us. Opting out of marketing won't stop messages about an active transaction or application you've started with us.</p>
+
+      <h2 id="tech">Cookies &amp; technical data</h2>
+      <p>This site doesn't use advertising cookies, tracking pixels or analytics tools. Like most websites, some technical information is handled automatically by the services that deliver the site:</p>
+      <ul>
+        <li><b>GitHub Pages</b> hosts this site and may log your IP address for security and to keep the site running.</li>
+        <li><b>Google Fonts</b> provides the site's typefaces. Your browser requests them from Google, which receives your IP address.</li>
+        <li><b>Google Apps Script and Google Workspace.</b> When you submit a form, your entries are sent securely to a Google Apps Script connected to our Google account and saved in Google Sheets and Google Drive.</li>
+      </ul>
+      <p>Each of these companies handles data under its own privacy policy.</p>
+
+      <h2 id="keep">Storage &amp; security</h2>
+      <p>Form submissions are sent over an encrypted (HTTPS) connection and stored in our password-protected Google account. Only The Nagel Team can access them. We keep information for as long as we need it to serve you and to meet our legal and brokerage record-keeping requirements, then delete it. Sensitive rental application materials, such as pay stubs, are kept only as long as needed for the application and related records.</p>
+      <p>No website or online storage is 100% secure, so please don't send Social Security numbers, bank account numbers or passwords through our forms.</p>
+
+      <h2 id="choices">Your choices</h2>
+      <p>You can ask us at any time to:</p>
+      <ul>
+        <li>tell you what personal information we have about you,</li>
+        <li>correct information that's wrong,</li>
+        <li>delete your information, unless we're required to keep it, or</li>
+        <li>stop contacting you.</li>
+      </ul>
+      <p>Email or call us using the details below, and we'll respond within 30 days.</p>
+
+      <h2 id="other">Other things to know</h2>
+      <h3>Links to other websites</h3>
+      <p>Our Local Professionals page and other pages link to websites we don't control. Their privacy practices are their own.</p>
+      <h3>Children</h3>
+      <p>This site is meant for adults. We don't knowingly collect information from anyone under 18.</p>
+      <h3>Changes to this policy</h3>
+      <p>We may update this policy from time to time. The effective date at the top of this page shows when it last changed.</p>
+
+      <h2 id="reach">Contact us</h2>
+      <p>Questions about this policy or your information? Get in touch:</p>
+      <div class="contact-box">
+        <p><b>Isaac Nagel, The Nagel Team</b></p>
+        <p>Keller Williams Premier Realty Lake Minnetonka</p>
+        <p>13100 Wayzata Blvd, Minnetonka, MN 55305</p>
+        <p><a href="tel:9524666356">(952) 466-6356</a> · <a href="mailto:IsaacNagel@KW.com">IsaacNagel@KW.com</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">The Nagel Team</div>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="/calculator">Mortgage Calculator</a>
+    <a href="/buyer">Buyer Intake</a>
+    <a href="/sell">Sell Your Home</a>
+    <a href="/local-professionals">Local Pros</a>
+    <a href="/about">About</a>
+  </nav>
+  <div class="footer-rule"></div>
+  <div class="site-legal">
+    <p class="legal-agent"><strong>Isaac Nagel</strong>, REALTOR&reg; · Minnesota Real Estate License #41026683</p>
+    <p>Keller Williams Premier Realty Lake Minnetonka · 13100 Wayzata Blvd, Minnetonka, MN 55305 · <a href="tel:9524750111">(952) 475-0111</a></p>
+    <p>Each Keller Williams office is independently owned and operated. &nbsp;<span class="eho">⌂ Equal Housing Opportunity</span></p>
+    <p class="legal-links"><a href="/about">About Isaac</a><a href="/privacy">Privacy Policy</a></p>
+  </div>
+  &copy; 2026 Isaac Nagel · The Nagel Team · Keller Williams Premier Realty · Lake Minnetonka
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en, i) {
+        if (en.isIntersecting) { setTimeout(function () { en.target.classList.add('in'); }, i * 70); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
