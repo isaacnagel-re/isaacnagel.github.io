@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sell Your Home — Isaac Nagel | KW Premier Realty</title>
+<title>What's My Home Worth? Instant Home Value — Isaac Nagel | KW Premier Realty</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -177,6 +177,46 @@
   .site-legal .legal-links a:hover { color: #E8BC6A; }
   .site-legal + .equal-housing, .site-legal ~ .equal-housing { margin-top: 2px; }
 </style>
+<style id="home-value">
+  .hv { max-width: 620px; }
+  .hv-steps { list-style: none; display: flex; justify-content: space-between; gap: 8px; margin: 0 auto 1.25rem; padding: 0; position: relative; }
+  .hv-steps::before { content: ''; position: absolute; left: 12%; right: 12%; top: 17px; height: 2px; background: rgba(15,31,61,0.10); }
+  .hv-steps li { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--text-muted); }
+  .hv-steps li span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--white); border: 2px solid rgba(15,31,61,0.14); color: var(--text-muted); font-size: 14px; transition: all .3s var(--ease); }
+  .hv-steps li.on { color: var(--navy); }
+  .hv-steps li.on span { background: var(--navy); border-color: var(--navy); color: var(--gold-light); box-shadow: 0 0 0 5px rgba(200,153,58,0.18); }
+  .hv-steps li.done span { background: linear-gradient(135deg, var(--gold-light), var(--gold)); border-color: var(--gold); color: var(--navy); box-shadow: none; }
+  .hv-panel[hidden] { display: none !important; }
+  #step1 .field input { font-size: 17px; padding: 16px 16px; }
+  .hv-trust { display: flex; justify-content: center; gap: 1.1rem; flex-wrap: wrap; margin-top: 1rem; font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+  .hv-err { color: #B8425A; font-size: 13.5px; min-height: 0; margin: 0 0 .5rem; }
+  .hv-err:empty { display: none; }
+  .hv-addr { background: var(--cream); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 500; margin-bottom: 1.1rem; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .hv-link { background: none; border: none; color: var(--gold); font-weight: 600; cursor: pointer; font: inherit; font-size: 13px; margin-left: auto; text-decoration: underline; text-underline-offset: 2px; }
+  .hv-more { border: 1px dashed rgba(15,31,61,0.18); border-radius: 12px; padding: .85rem 1rem; margin: .25rem 0 1rem; }
+  .hv-more summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--navy); }
+  .hv-more summary small { color: var(--text-muted); font-weight: 400; }
+  .hv-more[open] summary { margin-bottom: 1rem; }
+  .hv-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: .25rem 0 1rem; cursor: pointer; }
+  .hv-consent input { width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; accent-color: var(--navy); }
+  .hv-consent a { color: var(--navy); }
+  .hv-result { position: relative; overflow: hidden; background: var(--white); border: 1px solid rgba(200,153,58,0.35); border-radius: 24px; padding: 2.25rem 1.75rem 1.75rem; text-align: center; box-shadow: var(--shadow-lg); margin-bottom: 1.25rem; }
+  .hv-result::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+  .hv-result-label { font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: .6rem; }
+  .hv-range { font-family: 'DM Serif Display', serif; font-size: clamp(2.3rem, 8vw, 3.4rem); color: var(--navy); line-height: 1.05; display: flex; justify-content: center; align-items: baseline; gap: .35em; }
+  .hv-range i { font-style: normal; color: var(--gold); font-size: .7em; }
+  .hv-mid { margin-top: .5rem; font-size: 15px; color: var(--text-muted); }
+  .hv-mid b { color: var(--navy); }
+  .hv-bar { position: relative; height: 8px; border-radius: 99px; background: rgba(15,31,61,0.08); margin: 1.4rem auto 0; max-width: 380px; }
+  .hv-bar-fill { position: absolute; inset: 0; border-radius: 99px; background: linear-gradient(90deg, rgba(200,153,58,.35), var(--gold), rgba(200,153,58,.35)); }
+  .hv-bar-dot { position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); border: 3px solid var(--white); box-shadow: 0 2px 8px rgba(15,31,61,.35); transform: translate(-50%, -50%); }
+  .hv-result-addr { margin-top: 1.25rem; font-size: 14px; font-weight: 600; color: var(--navy); }
+  .hv-facts { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: .6rem; padding: 0; }
+  .hv-facts li { font-size: 12.5px; padding: 4px 11px; border-radius: 99px; background: var(--cream); border: 1px solid var(--border); color: var(--text-muted); }
+  .hv-thanks { display: block; }
+  .hv-disclaimer { font-size: 12px; color: var(--text-muted); line-height: 1.6; text-align: center; margin-top: 1rem; }
+  @media (max-width: 480px) { .hv-steps li { font-size: 11px; } }
+</style>
 </head>
 <body>
 
@@ -201,26 +241,61 @@
 </header>
 
 <div class="hero">
-  <h1>Find out what your home is <em>worth.</em></h1>
-  <p>Enter your info below and I'll put together a free, no-obligation home valuation and market analysis just for you.</p>
+  <h1>What's your home <em>worth?</em></h1>
+  <p>Enter your address for an instant estimate, then get a free, personalized market analysis from Isaac.</p>
 </div>
 
-<main>
+<main class="hv">
 
-  <div class="value-props">
-    <div class="vp"><div class="vp-icon">📊</div><div class="vp-text">Free market analysis</div></div>
-    <div class="vp"><div class="vp-icon">⚡</div><div class="vp-text">Fast response</div></div>
-    <div class="vp"><div class="vp-icon">🤝</div><div class="vp-text">No obligation</div></div>
-  </div>
+  <ol class="hv-steps" aria-label="Progress">
+    <li class="on" data-step="1"><span>1</span>Address</li>
+    <li data-step="2"><span>2</span>Your info</li>
+    <li data-step="3"><span>3</span>Your estimate</li>
+  </ol>
 
-  <div id="form-wrapper">
+  <!-- STEP 1: address -->
+  <form class="card hv-panel" id="step1" novalidate>
+    <div class="card-title">Your property</div>
+    <div class="field">
+      <label for="address"><strong>Property address *</strong></label>
+      <input type="text" id="address" autocomplete="street-address" placeholder="123 Main St, Minnetonka, MN 55345" required>
+    </div>
+    <p class="hv-err" id="err1" role="alert"></p>
+    <button class="submit-btn" type="submit">Get my home value</button>
+    <div class="hv-trust">
+      <span>⚡ Instant estimate</span><span>🔒 Private</span><span>🤝 No obligation</span>
+    </div>
+  </form>
 
-    <div class="card">
-      <div class="card-title">Your property</div>
-      <div class="field"><label><strong>Property address *</strong></label><input type="text" id="address" placeholder="123 Main St, Minnetonka, MN 55345"></div>
+  <!-- STEP 2: contact -->
+  <form class="card hv-panel" id="step2" hidden novalidate>
+    <div class="card-title">Where should I send your report?</div>
+    <p class="hv-addr">📍 <span id="addrEcho"></span> <button type="button" class="hv-link" id="editAddr">Edit</button></p>
+    <div class="two-col">
+      <div class="field"><label for="fname"><strong>First name *</strong></label><input type="text" id="fname" autocomplete="given-name" required></div>
+      <div class="field"><label for="lname"><strong>Last name *</strong></label><input type="text" id="lname" autocomplete="family-name" required></div>
+    </div>
+    <div class="two-col">
+      <div class="field"><label for="phone"><strong>Phone number *</strong></label><input type="tel" id="phone" autocomplete="tel" placeholder="(952) 555-0100" required></div>
+      <div class="field"><label for="email">Email address</label><input type="email" id="email" autocomplete="email" placeholder="you@email.com"></div>
+    </div>
+    <div class="field">
+      <label for="timeline"><strong>When are you thinking about selling? *</strong></label>
+      <select id="timeline" required>
+        <option value="">Select timeline</option>
+        <option>ASAP — ready now</option>
+        <option>1–3 months</option>
+        <option>3–6 months</option>
+        <option>6–12 months</option>
+        <option>Just curious about my home's value</option>
+      </select>
+    </div>
+
+    <details class="hv-more">
+      <summary>Add home details for a sharper estimate <small>(optional)</small></summary>
       <div class="two-col">
         <div class="field">
-          <label>Property type</label>
+          <label for="proptype">Property type</label>
           <select id="proptype">
             <option value="">Select type</option>
             <option>Single family home</option>
@@ -229,94 +304,54 @@
             <option>Land / lot</option>
           </select>
         </div>
-        <div class="field">
-          <label>Approx. year built</label>
-          <input type="number" id="yearbuilt" placeholder="e.g. 1998" min="1800" max="2026">
-        </div>
+        <div class="field"><label for="yearbuilt">Approx. year built</label><input type="number" id="yearbuilt" placeholder="e.g. 1998" min="1800" max="2027"></div>
       </div>
       <div class="two-col">
         <div class="field">
-          <label>Bedrooms</label>
-          <select id="beds">
-            <option value="">Select</option>
-            <option>1</option><option>2</option><option>3</option>
-            <option>4</option><option>5</option><option>6+</option>
-          </select>
+          <label for="beds">Bedrooms</label>
+          <select id="beds"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
         </div>
         <div class="field">
-          <label>Bathrooms</label>
-          <select id="baths">
-            <option value="">Select</option>
-            <option>1</option><option>1.5</option><option>2</option>
-            <option>2.5</option><option>3</option><option>3.5+</option>
-          </select>
+          <label for="baths">Bathrooms</label>
+          <select id="baths"><option value="">Select</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3</option><option>3.5+</option></select>
         </div>
       </div>
       <div class="two-col">
+        <div class="field"><label for="sqft">Approx. sq ft</label><input type="number" id="sqft" placeholder="e.g. 2200" min="0"></div>
         <div class="field">
-          <label>Approx. sq ft</label>
-          <input type="number" id="sqft" placeholder="e.g. 2200" min="0">
+          <label for="garage">Garage</label>
+          <select id="garage"><option value="">Select</option><option>No garage</option><option>1 car</option><option>2 car</option><option>3+ car</option></select>
         </div>
-        <div class="field">
-          <label>Garage</label>
-          <select id="garage">
-            <option value="">Select</option>
-            <option>No garage</option>
-            <option>1 car</option>
-            <option>2 car</option>
-            <option>3+ car</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Your situation</div>
-      <div class="field">
-        <label><strong>When are you thinking about selling? *</strong></label>
-        <select id="timeline">
-          <option value="">Select timeline</option>
-          <option>ASAP — ready now</option>
-          <option>1–3 months</option>
-          <option>3–6 months</option>
-          <option>6–12 months</option>
-          <option>Just curious about my home's value</option>
-        </select>
       </div>
       <div class="field">
-        <label>Have you worked with an agent before?</label>
-        <select id="prevagent">
-          <option value="">Select</option>
-          <option>Yes</option>
-          <option>No, this is my first time selling</option>
-        </select>
+        <label for="prevagent">Have you worked with an agent before?</label>
+        <select id="prevagent"><option value="">Select</option><option>Yes</option><option>No, this is my first time selling</option></select>
       </div>
-      <div class="field">
-        <label>Anything else you'd like me to know?</label>
-        <textarea id="notes" placeholder="Recent upgrades, special circumstances, questions..."></textarea>
-      </div>
+      <div class="field"><label for="notes">Anything else you'd like me to know?</label><textarea id="notes" placeholder="Recent upgrades, special circumstances, questions..."></textarea></div>
+    </details>
+
+    <label class="hv-consent"><input type="checkbox" id="consent" required> <span>I agree to be contacted by phone, text, or email about my home's value. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>. *</span></label>
+    <p class="hv-err" id="err2" role="alert"></p>
+    <button class="submit-btn" type="submit" id="go2">Show my home value 💰</button>
+  </form>
+
+  <!-- STEP 3: result -->
+  <section class="hv-panel" id="step3" hidden aria-live="polite">
+    <div class="hv-result" id="resultCard" hidden>
+      <div class="hv-result-label">Estimated value range</div>
+      <div class="hv-range"><span id="rLow"></span><i>–</i><span id="rHigh"></span></div>
+      <div class="hv-mid">Most likely around <b id="rMid"></b></div>
+      <div class="hv-bar"><div class="hv-bar-fill"></div><div class="hv-bar-dot"></div></div>
+      <p class="hv-result-addr" id="rAddr"></p>
+      <ul class="hv-facts" id="rFacts"></ul>
     </div>
-
-    <div class="card">
-      <div class="card-title">How to reach you</div>
-      <div class="two-col">
-        <div class="field"><label><strong>First name *</strong></label><input type="text" id="fname" placeholder="John"></div>
-        <div class="field"><label><strong>Last name *</strong></label><input type="text" id="lname" placeholder="Smith"></div>
-      </div>
-      <div class="two-col">
-        <div class="field"><label><strong>Phone number *</strong></label><input type="tel" id="phone" placeholder="(952) 555-0100"></div>
-        <div class="field"><label>Email address</label><input type="email" id="email" placeholder="john@email.com"></div>
-      </div>
-      <button class="submit-btn" onclick="submitForm()">Get my free home valuation 💰</button>
+    <div class="success hv-thanks" id="thanksCard">
+      <h2 id="thanksTitle">Got it — thank you! 🏡</h2>
+      <p id="thanksText">I'll review your property and reach out personally with your free home valuation. Talk soon!</p>
+      <a href="tel:9524666356">📞 Call me now — (952) 466-6356</a>
     </div>
-
-  </div>
-
-  <div class="success" id="success-msg">
-    <h2>Got it — thank you! 🏡</h2>
-    <p>I'll review your property info and reach out personally with your free home valuation. Talk soon!</p>
-    <a href="tel:9524666356">📞 Call me now — (952) 466-6356</a>
-  </div>
+    <p class="hv-disclaimer">This automated estimate is based on public records and recent nearby sales. It isn't an appraisal and doesn't account for your home's condition, updates or the current market as well as an in-person analysis. Isaac will follow up with a free, detailed comparative market analysis.</p>
+  </section>
 
 </main>
 
@@ -334,54 +369,87 @@
 
 
 <script>
-function submitForm() {
-  const address = document.getElementById('address').value.trim();
-  const timeline = document.getElementById('timeline').value;
-  const fname = document.getElementById('fname').value.trim();
-  const lname = document.getElementById('lname').value.trim();
-  const phone = document.getElementById('phone').value.trim();
+// Paste the Home Value Apps Script web app URL here. While it's empty, the page
+// still collects the lead and shows a thank-you message instead of an estimate.
+var HOME_VALUE_URL = '';
+var LEADS_URL = 'https://script.google.com/macros/s/AKfycbw6gShW2B6mgh1YqFE0BYzDHBVPWBQXkQdeNEsm6JE9u9-WF2XvYWjFQt10_v2wNKxT7Q/exec';
 
-  if (!address || !timeline || !fname || !lname || !phone) {
-    alert('Please fill in all required fields (marked with *).');
-    return;
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var steps = document.querySelectorAll('.hv-steps li');
+  function show(n) {
+    ['step1', 'step2', 'step3'].forEach(function (id, i) { $(id).hidden = (i + 1 !== n); });
+    steps.forEach(function (li) { var k = +li.dataset.step; li.classList.toggle('on', k <= n); li.classList.toggle('done', k < n); });
+    var top = document.querySelector('.hv-steps').getBoundingClientRect().top + window.scrollY - 100;
+    if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+  function money(n) { return '$' + Math.round(n / 1000).toLocaleString() + 'K'; }
+  function moneyFull(n) { return '$' + (Math.round(n / 1000) * 1000).toLocaleString(); }
+
+  $('step1').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = $('address').value.trim();
+    if (a.length < 8 || !/\d/.test(a)) { $('err1').textContent = 'Please enter your full street address, city and ZIP.'; return; }
+    $('err1').textContent = '';
+    $('addrEcho').textContent = a;
+    show(2);
+    $('fname').focus({ preventScroll: true });
+  });
+  $('editAddr').addEventListener('click', function () { show(1); $('address').focus(); });
+
+  function getEstimate(address) {
+    if (!HOME_VALUE_URL) return Promise.resolve(null);
+    var q = new URLSearchParams({ address: address, beds: $('beds').value.replace('+', ''), baths: $('baths').value.replace('+', ''), sqft: $('sqft').value, type: $('proptype').value });
+    var timeout = new Promise(function (r) { setTimeout(function () { r(null); }, 12000); });
+    var req = fetch(HOME_VALUE_URL + '?' + q.toString()).then(function (r) { return r.json(); })
+      .then(function (d) { return d && d.ok ? d : null; }).catch(function () { return null; });
+    return Promise.race([req, timeout]);
   }
 
-  const data = {
-    sheet: 'Sellers',
-    firstName: fname,
-    lastName: lname,
-    phone: phone,
-    email: document.getElementById('email').value.trim(),
-    address: address,
-    propType: document.getElementById('proptype').value,
-    yearBuilt: document.getElementById('yearbuilt').value,
-    beds: document.getElementById('beds').value,
-    baths: document.getElementById('baths').value,
-    sqft: document.getElementById('sqft').value,
-    garage: document.getElementById('garage').value,
-    timeline: timeline,
-    notes: document.getElementById('notes').value.trim()
-  };
+  $('step2').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var address = $('address').value.trim(), fname = $('fname').value.trim(), lname = $('lname').value.trim(),
+        phone = $('phone').value.trim(), timeline = $('timeline').value;
+    if (!fname || !lname || !phone || !timeline) { $('err2').textContent = 'Please fill in all required fields (marked with *).'; return; }
+    if (!$('consent').checked) { $('err2').textContent = 'Please check the box to agree to be contacted.'; return; }
+    $('err2').textContent = '';
+    var btn = $('go2'); btn.disabled = true; btn.textContent = 'Looking up your home…';
 
-  const btn = document.querySelector('.submit-btn');
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-
-  fetch('https://script.google.com/macros/s/AKfycbw6gShW2B6mgh1YqFE0BYzDHBVPWBQXkQdeNEsm6JE9u9-WF2XvYWjFQt10_v2wNKxT7Q/exec', {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  }).then(() => {
-    document.getElementById('form-wrapper').style.display = 'none';
-    document.getElementById('success-msg').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }).catch(() => {
-    alert('Something went wrong. Please try again or call Isaac directly at (952) 466-6356.');
-    btn.textContent = 'Get my free home valuation 💰';
-    btn.disabled = false;
+    getEstimate(address).then(function (est) {
+      var notes = $('notes').value.trim();
+      if (est) notes = (notes ? notes + '\n' : '') + '[Instant estimate shown: ' + moneyFull(est.low) + ' – ' + moneyFull(est.high) + ', mid ' + moneyFull(est.price) + ']';
+      if ($('prevagent').value) notes = (notes ? notes + '\n' : '') + 'Worked with an agent before: ' + $('prevagent').value;
+      var data = {
+        sheet: 'Sellers', firstName: fname, lastName: lname, phone: phone, email: $('email').value.trim(),
+        address: address, propType: $('proptype').value, yearBuilt: $('yearbuilt').value, beds: $('beds').value,
+        baths: $('baths').value, sqft: $('sqft').value, garage: $('garage').value, timeline: timeline, notes: notes
+      };
+      return fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function () { return est; }, function () { if (!est) throw new Error('send'); return est; });
+    }).then(function (est) {
+      if (est) {
+        $('rLow').textContent = money(est.low); $('rHigh').textContent = money(est.high); $('rMid').textContent = moneyFull(est.price);
+        var pct = est.high > est.low ? Math.max(8, Math.min(92, (est.price - est.low) / (est.high - est.low) * 100)) : 50;
+        document.querySelector('.hv-bar-dot').style.left = pct + '%';
+        $('rAddr').textContent = est.address;
+        var facts = [];
+        if (est.beds) facts.push(est.beds + ' bd'); if (est.baths) facts.push(est.baths + ' ba');
+        if (est.sqft) facts.push(Number(est.sqft).toLocaleString() + ' sq ft'); if (est.yearBuilt) facts.push('Built ' + est.yearBuilt);
+        $('rFacts').innerHTML = ''; facts.forEach(function (f) { var li = document.createElement('li'); li.textContent = f; $('rFacts').appendChild(li); });
+        $('resultCard').hidden = false;
+        $('thanksTitle').textContent = 'Want the real number? 🏡';
+        $('thanksText').textContent = "Automated estimates can miss what makes your home special. I'll reach out with a free, detailed market analysis based on your home's condition, updates and today's buyers.";
+      } else {
+        $('resultCard').hidden = true;
+      }
+      document.querySelector('.hv-disclaimer').hidden = !est;
+      show(3);
+    }).catch(function () {
+      $('err2').textContent = 'Something went wrong. Please try again or call Isaac directly at (952) 466-6356.';
+      btn.disabled = false; btn.textContent = 'Show my home value 💰';
+    });
   });
-}
+})();
 </script>
 </body>
 </html>
