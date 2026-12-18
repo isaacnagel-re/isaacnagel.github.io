@@ -218,6 +218,7 @@
   .site-legal .legal-links a:hover { color: #E8BC6A; }
   .site-legal + .equal-housing, .site-legal ~ .equal-housing { margin-top: 2px; }
 </style>
+<link rel="stylesheet" href="/listings.css">
 <style id="nb-teaser">
   .nb-teaser { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; border-radius: 28px; padding: 2.5rem; color: var(--white); text-decoration: none; background: radial-gradient(600px 300px at 0% 100%, rgba(200,153,58,0.22), transparent 60%), linear-gradient(135deg, var(--navy-mid), var(--navy) 60%, var(--navy-deep)); box-shadow: var(--shadow-lg); }
   .nb-teaser h2 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: .75rem; }
@@ -251,6 +252,7 @@
     <div class="header-right">
       <div class="kw-line">KW Premier Realty <span>· Lake Minnetonka</span></div>
       <nav class="header-nav" aria-label="Main">
+        <a href="/listings">Listings</a>
         <a href="/calculator">Mortgage Calculator</a>
         <a href="/buyer">Buyer Intake</a>
         <a href="/sell">Sell Your Home</a>
@@ -320,6 +322,17 @@
         </div>
       </a>
     </div>
+  </section>
+
+  <section class="reveal" data-listings="teaser" data-limit="3" hidden aria-labelledby="listings-title">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Featured listings</div>
+        <h2 class="section-title" id="listings-title">Homes for sale with The Nagel Team.</h2>
+      </div>
+      <a class="arrow" href="/listings">See all listings <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="lx-mini-grid"></div>
   </section>
 
   <section>
@@ -401,10 +414,12 @@
 
 </main>
 <script src="/reviews.js" defer></script>
+<script src="/listings.js" defer></script>
 
 <footer>
   <div class="footer-logo">The Nagel Team</div>
   <nav class="footer-nav" aria-label="Footer">
+    <a href="/listings">Listings</a>
     <a href="/calculator">Mortgage Calculator</a>
     <a href="/buyer">Buyer Intake</a>
     <a href="/sell">Sell Your Home</a>
