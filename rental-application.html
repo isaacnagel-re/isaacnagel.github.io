@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Rental Application — The Nagel Team</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -228,6 +230,22 @@
     padding: 1.75rem 1.5rem;
     background:var(--navy);
   }
+</style>
+<style id="site-refresh">
+  /* ===== Site refresh ===== */
+  body { -webkit-font-smoothing: antialiased; }
+  .band { background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none' fill='none' stroke='%23E8BC6A' stroke-opacity='0.16' stroke-width='1.2'%3E%3Cpath d='M0 40 C240 0 480 80 720 40 S1200 0 1440 40'/%3E%3Cpath d='M0 80 C240 40 480 120 720 80 S1200 40 1440 80'/%3E%3Cpath d='M0 120 C240 80 480 160 720 120 S1200 80 1440 120'/%3E%3C/svg%3E") bottom center / 100% 160px no-repeat,
+      radial-gradient(800px 380px at 85% 0%, rgba(200,153,58,0.22), transparent 60%),
+      linear-gradient(180deg, #0F1F3D 0%, #0A1530 100%); }
+  .band h1 { animation: rf-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  section.step { box-shadow: 0 1px 2px rgba(15,31,61,0.05), 0 2px 10px rgba(15,31,61,0.04); transition: box-shadow .3s cubic-bezier(.2,.7,.2,1), border-color .3s; }
+  section.step:focus-within { box-shadow: 0 18px 40px -16px rgba(15,31,61,0.22); border-color: rgba(200,153,58,0.45); }
+  input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 4px rgba(200,153,58,0.16); }
+  button[type=submit] { background: linear-gradient(135deg, #E8BC6A, #C8993A); box-shadow: 0 10px 24px -8px rgba(200,153,58,0.65); transition: transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .2s cubic-bezier(.2,.7,.2,1); }
+  button[type=submit]:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(200,153,58,0.8); }
+  @keyframes rf-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
