@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Open House Sign-In — Isaac Nagel | KW Premier Realty</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -71,6 +73,26 @@
 
   footer { text-align: center; padding: 1.5rem; font-size: 12px; color: var(--text-muted); }
   .equal-housing { margin-top: 6px; font-size: 11px; letter-spacing: 0.03em; }
+</style>
+<style id="site-refresh">
+  /* ===== Site refresh ===== */
+  body { -webkit-font-smoothing: antialiased;
+    background: radial-gradient(900px 420px at 50% -120px, rgba(200,153,58,0.12), transparent 70%), #F8F6F1; }
+  header { background: radial-gradient(600px 200px at 90% 0%, rgba(200,153,58,0.22), transparent 60%), linear-gradient(180deg, #0F1F3D, #0A1530); border-bottom: 1px solid rgba(200,153,58,0.25); }
+  h1 em { font-style: italic; }
+  .oh-badge { box-shadow: 0 6px 16px -6px rgba(15,31,61,0.45); }
+  h1, .subtext, .oh-badge, .prize-banner { animation: rf-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .subtext { animation-delay: .06s; }
+  .oh-form-card { border-radius: 22px; border-color: rgba(15,31,61,0.08); box-shadow: 0 1px 2px rgba(15,31,61,0.05), 0 22px 44px -22px rgba(15,31,61,0.25); animation: rf-rise .7s .12s cubic-bezier(.2,.7,.2,1) both; position: relative; overflow: hidden; }
+  .oh-form-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #C8993A, #E8BC6A); }
+  .oh-form input, .oh-form textarea { transition: border-color .15s, box-shadow .15s, background .15s; }
+  .oh-form input:focus, .oh-form textarea:focus { box-shadow: 0 0 0 4px rgba(200,153,58,0.16); background: #fff; }
+  .oh-submit { background: linear-gradient(135deg, #1B3060, #0F1F3D); box-shadow: 0 12px 24px -10px rgba(15,31,61,0.55); transition: transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .2s cubic-bezier(.2,.7,.2,1), opacity .15s; }
+  .oh-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 30px -10px rgba(15,31,61,0.6); }
+  .success-card, .locked-card { border-radius: 22px; border-color: rgba(15,31,61,0.08); border-top: 4px solid #C8993A; box-shadow: 0 1px 2px rgba(15,31,61,0.05), 0 22px 44px -22px rgba(15,31,61,0.25); }
+  .oh-note a { color: #0F1F3D; font-weight: 600; text-decoration-color: rgba(200,153,58,0.6); }
+  @keyframes rf-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
