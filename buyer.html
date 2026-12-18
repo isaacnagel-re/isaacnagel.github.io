@@ -165,6 +165,18 @@
   .checkbox-item:hover { border-color: rgba(200,153,58,0.5); }
   .checkbox-item:has(input:checked) { border-color: var(--gold); background: rgba(200,153,58,0.10); box-shadow: 0 0 0 3px rgba(200,153,58,0.12); font-weight: 500; }
 </style>
+<style id="site-legal">
+  .site-legal { max-width: 760px; margin: 0 auto 1.1rem; font-size: 12px; line-height: 1.65; opacity: .92; }
+  .site-legal p { margin: 0 0 2px; }
+  .site-legal .legal-agent { font-size: 12.5px; }
+  .site-legal .legal-agent strong { font-weight: 600; color: inherit; }
+  .site-legal a { color: inherit; text-decoration: underline; text-decoration-color: rgba(200,153,58,.55); text-underline-offset: 2px; }
+  .site-legal a:hover { color: #C8993A; }
+  .site-legal .legal-links { margin-top: 8px; display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; font-weight: 600; letter-spacing: .02em; }
+  .site-legal .legal-links a { text-decoration: none; color: #C8993A; }
+  .site-legal .legal-links a:hover { color: #E8BC6A; }
+  .site-legal + .equal-housing, .site-legal ~ .equal-housing { margin-top: 2px; }
+</style>
 </head>
 <body>
 
@@ -183,7 +195,7 @@
     </div>
     <div class="header-right">
       <div class="kw-line">KW Premier Realty <span>· Lake Minnetonka</span></div>
-      <nav class="header-nav" aria-label="Main"><a href="/calculator">Mortgage Calculator</a><a href="/buyer" class="active" aria-current="page">Buyer Intake</a><a href="/sell">Sell Your Home</a><a href="/local-professionals">Local Pros</a></nav>
+      <nav class="header-nav" aria-label="Main"><a href="/calculator">Mortgage Calculator</a><a href="/buyer" class="active" aria-current="page">Buyer Intake</a><a href="/sell">Sell Your Home</a><a href="/local-professionals">Local Pros</a><a href="/about">About</a></nav>
     </div>
   </div>
 </header>
@@ -317,8 +329,14 @@
 
 <footer>
   <div class="footer-logo">The Nagel Team</div>
-  <nav class="footer-nav" aria-label="Footer"><a href="/calculator">Mortgage Calculator</a><a href="/buyer">Buyer Intake</a><a href="/sell">Sell Your Home</a><a href="/local-professionals">Local Pros</a></nav>
+  <nav class="footer-nav" aria-label="Footer"><a href="/calculator">Mortgage Calculator</a><a href="/buyer">Buyer Intake</a><a href="/sell">Sell Your Home</a><a href="/local-professionals">Local Pros</a><a href="/about">About</a></nav>
   <div class="footer-rule"></div>
+  <div class="site-legal">
+    <p class="legal-agent"><strong>Isaac Nagel</strong>, REALTOR&reg; · Minnesota Real Estate License #41026683</p>
+    <p>Keller Williams Premier Realty Lake Minnetonka · 13100 Wayzata Blvd, Minnetonka, MN 55305 · <a href="tel:9524750111">(952) 475-0111</a></p>
+    <p>Each Keller Williams office is independently owned and operated. &nbsp;<span class="eho">⌂ Equal Housing Opportunity</span></p>
+    <p class="legal-links"><a href="/about">About Isaac</a><a href="/privacy">Privacy Policy</a></p>
+  </div>
   &copy; 2026 Isaac Nagel · The Nagel Team · Keller Williams Premier Realty · Lake Minnetonka</footer>
 
 <script>
