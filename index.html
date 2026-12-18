@@ -218,6 +218,20 @@
   .site-legal .legal-links a:hover { color: #E8BC6A; }
   .site-legal + .equal-housing, .site-legal ~ .equal-housing { margin-top: 2px; }
 </style>
+<style id="nb-teaser">
+  .nb-teaser { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; border-radius: 28px; padding: 2.5rem; color: var(--white); text-decoration: none; background: radial-gradient(600px 300px at 0% 100%, rgba(200,153,58,0.22), transparent 60%), linear-gradient(135deg, var(--navy-mid), var(--navy) 60%, var(--navy-deep)); box-shadow: var(--shadow-lg); }
+  .nb-teaser h2 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: .75rem; }
+  .nb-teaser p { color: rgba(255,255,255,0.72); font-size: 15px; line-height: 1.65; margin-bottom: 1.4rem; max-width: 440px; }
+  .nb-teaser-pics { position: relative; height: 260px; }
+  .nb-teaser-pics img { position: absolute; width: 58%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 18px; border: 3px solid rgba(255,255,255,0.9); box-shadow: 0 20px 40px -16px rgba(0,0,0,0.6); transition: transform .5s var(--ease); }
+  .nb-teaser-pics img:nth-child(1) { left: 0; top: 30px; transform: rotate(-5deg); }
+  .nb-teaser-pics img:nth-child(2) { left: 21%; top: 0; z-index: 2; transform: rotate(2deg); }
+  .nb-teaser-pics img:nth-child(3) { right: 0; top: 50px; transform: rotate(6deg); }
+  .nb-teaser:hover .nb-teaser-pics img:nth-child(1) { transform: rotate(-8deg) translateX(-8px); }
+  .nb-teaser:hover .nb-teaser-pics img:nth-child(2) { transform: rotate(0) translateY(-8px) scale(1.03); }
+  .nb-teaser:hover .nb-teaser-pics img:nth-child(3) { transform: rotate(9deg) translateX(8px); }
+  @media (max-width: 860px) { .nb-teaser { grid-template-columns: 1fr; padding: 2rem 1.5rem; text-align: center; } .nb-teaser p { margin-left: auto; margin-right: auto; } .nb-teaser-pics { height: 200px; max-width: 380px; width: 100%; margin: 0 auto; } }
+</style>
 </head>
 <body>
 
@@ -240,6 +254,7 @@
         <a href="/calculator">Mortgage Calculator</a>
         <a href="/buyer">Buyer Intake</a>
         <a href="/sell">Sell Your Home</a>
+        <a href="/neighborhoods/">Neighborhoods</a>
         <a href="/local-professionals">Local Pros</a>
         <a href="/about">About</a>
       </nav>
@@ -343,6 +358,22 @@
     </div>
   </section>
 
+  <section class="reveal" aria-label="Neighborhood guides">
+    <a class="nb-teaser" href="/neighborhoods/">
+      <div class="nb-teaser-text">
+        <div class="section-label">Neighborhood guides</div>
+        <h2>Explore the Lake Minnetonka area, one town at a time.</h2>
+        <p>Wayzata, Excelsior, Orono, Chanhassen and more, with photos, schools and local favorites.</p>
+        <span class="btn btn-gold">Explore neighborhoods <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="nb-teaser-pics" aria-hidden="true">
+        <img src="/images/neighborhoods/wayzata-tile.jpg" alt="" width="720" height="540" loading="lazy">
+        <img src="/images/neighborhoods/excelsior-tile.jpg" alt="" width="720" height="540" loading="lazy">
+        <img src="/images/neighborhoods/orono-tile.jpg" alt="" width="720" height="540" loading="lazy">
+      </div>
+    </a>
+  </section>
+
   <section class="reveal" data-reviews="3" hidden aria-labelledby="reviews-title">
     <div class="section-head">
       <div>
@@ -377,6 +408,7 @@
     <a href="/calculator">Mortgage Calculator</a>
     <a href="/buyer">Buyer Intake</a>
     <a href="/sell">Sell Your Home</a>
+    <a href="/neighborhoods/">Neighborhoods</a>
     <a href="/local-professionals">Local Pros</a>
     <a href="/about">About</a>
   </nav>
