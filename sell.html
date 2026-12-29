@@ -412,7 +412,7 @@ var LEADS_URL = 'https://script.google.com/macros/s/AKfycbw6gShW2B6mgh1YqFE0BYzD
   function getEstimate(address) {
     if (!HOME_VALUE_URL) return Promise.resolve(null);
     var q = new URLSearchParams({ address: address, beds: $('beds').value.replace('+', ''), baths: $('baths').value.replace('+', ''), sqft: $('sqft').value, type: $('proptype').value });
-    var timeout = new Promise(function (r) { setTimeout(function () { r(null); }, 12000); });
+    var timeout = new Promise(function (r) { setTimeout(function () { r(null); }, 20000); });
     var req = fetch(HOME_VALUE_URL + '?' + q.toString()).then(function (r) { return r.json(); })
       .then(function (d) { return d && d.ok ? d : null; }).catch(function () { return null; });
     return Promise.race([req, timeout]);
