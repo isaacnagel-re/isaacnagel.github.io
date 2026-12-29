@@ -231,6 +231,7 @@
   <div class="equal-housing">⌂ Equal Housing Opportunity</div>
 </footer>
 
+<script src="/form-guard.js"></script>
 <script>
   // ============================================================
   // ACTIVE EVENTS — this is how the page is "locked" to only
@@ -341,7 +342,7 @@
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(window.formGuard ? formGuard(payload) : payload)
     })
       .then(function() {
         document.getElementById('ohFormCard').style.display = 'none';
