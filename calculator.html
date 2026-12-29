@@ -735,6 +735,7 @@
   &copy; 2026 Isaac Nagel · The Nagel Team · Keller Williams Premier Realty · Lake Minnetonka · For estimation purposes only.
 </footer>
 
+<script src="/form-guard.js"></script>
 <script>
 function fmt(n) {
   return '$' + Math.round(n).toLocaleString();
@@ -913,7 +914,7 @@ function submitCalcLead() {
     method: 'POST',
     mode: 'no-cors',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(window.formGuard ? formGuard(payload) : payload)
   }).then(function() {
     btn.textContent = 'Sent! ✅';
     note.style.color = 'rgba(255,255,255,0.45)';

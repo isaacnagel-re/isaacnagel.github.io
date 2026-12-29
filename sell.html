@@ -380,6 +380,7 @@
   &copy; 2026 Isaac Nagel · The Nagel Team · Keller Williams Premier Realty · Lake Minnetonka</footer>
 
 
+<script src="/form-guard.js"></script>
 <script>
 // Home Value Apps Script web app URL. If it's empty or has no answer, the page
 // still collects the lead and shows a thank-you message instead of an estimate.
@@ -436,7 +437,7 @@ var LEADS_URL = 'https://script.google.com/macros/s/AKfycbw6gShW2B6mgh1YqFE0BYzD
         address: address, propType: $('proptype').value, yearBuilt: $('yearbuilt').value, beds: $('beds').value,
         baths: $('baths').value, sqft: $('sqft').value, garage: $('garage').value, timeline: timeline, notes: notes
       };
-      return fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      return fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(window.formGuard ? formGuard(data) : data) })
         .then(function () { return est; }, function () { if (!est) throw new Error('send'); return est; });
     }).then(function (est) {
       if (est) {

@@ -178,6 +178,7 @@
   <div class="equal-housing">⌂ Equal Housing Opportunity</div>
 </footer>
 
+<script src="/form-guard.js"></script>
 <script>
   // TODO: paste your NEW unified Google Apps Script Web App URL here (same URL on all 6 forms)
   var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6gShW2B6mgh1YqFE0BYzDHBVPWBQXkQdeNEsm6JE9u9-WF2XvYWjFQt10_v2wNKxT7Q/exec';
@@ -204,7 +205,7 @@
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(window.formGuard ? formGuard(payload) : payload)
     })
       .then(function() {
         document.getElementById('ohFormCard').style.display = 'none';
