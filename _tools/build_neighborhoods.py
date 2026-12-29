@@ -10,15 +10,29 @@ GitHub Pages, so this script never shows up on the live site.
 """
 import html
 import os
-from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "neighborhoods")
 
-# Isaac's KW agent-site home search. Use {city} where the city name goes, e.g.
-# "https://example.kw.com/search/sale?location={city}%2C%20MN". While empty, the
-# "homes for sale" button sends people to the buyer intake form instead.
-KW_SEARCH_URL = ""
+# Isaac's KW agent-site home search (free, built-in IDX). {place} is filled from
+# KW_PLACE_IDS below, e.g. "Wayzata-MN-USA/951973". An area without a place id
+# (or an empty KW_SEARCH_URL) sends people to the buyer intake form instead.
+# To find a new city's id: search it on isaacnagel.kw.com and copy the URL path.
+KW_SEARCH_URL = "https://isaacnagel.kw.com/search/sale/{place}"
+KW_PLACE_IDS = {
+    "wayzata": "Wayzata-MN-USA/951973",
+    "excelsior": "Excelsior-MN-USA/934551",
+    "minnetonka": "Minnetonka-MN-USA/942821",
+    "orono": "Orono-MN-USA/944765",
+    "mound": "Mound-MN-USA/943295",
+    "shorewood": "Shorewood-MN-USA/949000",
+    "deephaven": "Deephaven-MN-USA/932869",
+    "chanhassen": "Chanhassen-MN-USA/931347",
+    "victoria": "Victoria-MN-USA/951349",
+    "edina": "Edina-MN-USA/933898",
+    "eden-prairie": "Eden-Prairie-MN-USA/933871",
+    "plymouth": "Plymouth-MN-USA/946004",
+}
 
 FILTERS = [
     ("all", "All areas"),
@@ -363,8 +377,9 @@ def credit(p, prefix="Photo"):
 
 
 def listings_link(a):
-    if KW_SEARCH_URL:
-        href = KW_SEARCH_URL.replace("{city}", quote(a["name"]))
+    place = KW_PLACE_IDS.get(a["slug"])
+    if KW_SEARCH_URL and place:
+        href = KW_SEARCH_URL.replace("{place}", place)
         return f'<a class="btn btn-gold" href="{e(href)}" target="_blank" rel="noopener">See homes for sale in {e(a["name"])} {ARROW}</a>'
     return f'<a class="btn btn-gold" href="/buyer">Find me a home in {e(a["name"])} {ARROW}</a>'
 
