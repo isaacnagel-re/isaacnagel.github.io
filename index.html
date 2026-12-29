@@ -244,6 +244,27 @@
   .nb-teaser:hover .nb-teaser-pics img:nth-child(3) { transform: rotate(9deg) translateX(8px); }
   @media (max-width: 860px) { .nb-teaser { grid-template-columns: 1fr; padding: 2rem 1.5rem; text-align: center; } .nb-teaser p { margin-left: auto; margin-right: auto; } .nb-teaser-pics { height: 200px; max-width: 380px; width: 100%; margin: 0 auto; } }
 </style>
+<style id="home-search">
+  .hs-card { background: var(--white); border: 1px solid var(--border); border-radius: 28px; padding: 2.5rem; box-shadow: var(--shadow-lg); }
+  .hs-top { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 1.75rem; }
+  .hs-top p { color: var(--text-muted); font-size: 15px; line-height: 1.65; margin-top: .75rem; }
+  .hs-form label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .hs-row { display: flex; gap: 10px; }
+  .hs-row select { flex: 1; min-width: 0; font: 500 16px 'DM Sans', sans-serif; color: var(--navy); background: var(--cream); border: 1.5px solid rgba(15,31,61,0.2); border-radius: 999px; padding: 13px 44px 13px 18px; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F1F3D' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 18px; }
+  .hs-row select:focus-visible, .hs-row .btn:focus-visible, .hs-tile:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .hs-row .btn { border: 0; font-family: inherit; cursor: pointer; white-space: nowrap; }
+  .hs-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .hs-tile { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 4 / 3; color: var(--white); text-decoration: none; background: var(--navy); }
+  .hs-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+  .hs-tile:hover img { transform: scale(1.05); }
+  .hs-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(10,21,48,0.85)); }
+  .hs-tile span { position: absolute; z-index: 1; left: 1rem; right: 1rem; bottom: .85rem; font-size: 16px; font-weight: 600; }
+  .hs-tile small { display: block; font-size: 12.5px; font-weight: 400; opacity: .85; }
+  .hs-any { margin: 1.25rem 0 0; font-size: 13.5px; color: var(--text-muted); }
+  .hs-any a { color: var(--navy); font-weight: 600; }
+  @media (max-width: 860px) { .hs-card { padding: 1.75rem 1.25rem; } .hs-top { grid-template-columns: 1fr; gap: 1.5rem; } .hs-tiles { grid-template-columns: repeat(2, 1fr); gap: .75rem; } }
+  @media (max-width: 480px) { .hs-row { flex-direction: column; } }
+</style>
 </head>
 <body>
 
@@ -309,6 +330,64 @@
 </div>
 
 <main class="wrap">
+
+  <!-- Home search: opens Isaac's free KW site (built-in IDX). City links use /search/sale/<City-MN-USA>/<KW place id>. -->
+  <section class="reveal" id="search" aria-labelledby="search-title">
+    <div class="hs-card">
+      <div class="hs-top">
+        <div>
+          <div class="section-label">Search all homes</div>
+          <h2 class="section-title" id="search-title">Search homes for sale, not just ours.</h2>
+          <p>Browse MLS listings from other brokerages too. Find one you like and I'll get you in the door.</p>
+        </div>
+        <form class="hs-form" id="hs-form" action="https://isaacnagel.kw.com/" target="_blank">
+          <label for="hs-city">Where do you want to live?</label>
+          <div class="hs-row">
+            <select id="hs-city">
+            <option value="https://isaacnagel.kw.com/">Any city</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Chanhassen-MN-USA/931347">Chanhassen</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Deephaven-MN-USA/932869">Deephaven</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Eden-Prairie-MN-USA/933871">Eden Prairie</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Edina-MN-USA/933898">Edina</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Excelsior-MN-USA/934551">Excelsior</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Minnetonka-MN-USA/942821">Minnetonka</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Mound-MN-USA/943295">Mound</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Orono-MN-USA/944765">Orono</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Plymouth-MN-USA/946004">Plymouth</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Shorewood-MN-USA/949000">Shorewood</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Victoria-MN-USA/951349">Victoria</option>
+            <option value="https://isaacnagel.kw.com/search/sale/Wayzata-MN-USA/951973">Wayzata</option>
+            </select>
+            <button class="btn btn-gold" type="submit">Search homes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </form>
+      </div>
+      <div class="hs-tiles">
+      <a class="hs-tile" href="https://isaacnagel.kw.com/search/sale/Wayzata-MN-USA/951973" target="_blank" rel="noopener">
+        <img src="/images/neighborhoods/wayzata-tile.jpg" alt="" loading="lazy">
+        <span>Wayzata<small>See homes for sale</small></span>
+      </a>
+      <a class="hs-tile" href="https://isaacnagel.kw.com/search/sale/Excelsior-MN-USA/934551" target="_blank" rel="noopener">
+        <img src="/images/neighborhoods/excelsior-tile.jpg" alt="" loading="lazy">
+        <span>Excelsior<small>See homes for sale</small></span>
+      </a>
+      <a class="hs-tile" href="https://isaacnagel.kw.com/search/sale/Minnetonka-MN-USA/942821" target="_blank" rel="noopener">
+        <img src="/images/neighborhoods/minnetonka-tile.jpg" alt="" loading="lazy">
+        <span>Minnetonka<small>See homes for sale</small></span>
+      </a>
+      <a class="hs-tile" href="https://isaacnagel.kw.com/search/sale/Orono-MN-USA/944765" target="_blank" rel="noopener">
+        <img src="/images/neighborhoods/orono-tile.jpg" alt="" loading="lazy">
+        <span>Orono<small>See homes for sale</small></span>
+      </a>
+      </div>
+      <p class="hs-any">Looking somewhere else? <a href="https://isaacnagel.kw.com/" target="_blank" rel="noopener">Search any city</a></p>
+    </div>
+  </section>
+  <script>
+    document.getElementById('hs-form').addEventListener('submit', function () {
+      this.action = document.getElementById('hs-city').value;
+    });
+  </script>
 
   <section class="reveal" aria-label="Open house">
     <div class="oh-strip">
